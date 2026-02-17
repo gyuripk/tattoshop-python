@@ -1,0 +1,512 @@
+.jumbotron {
+    background: url('../images/h.jpg') top center;
+    background-size: cover;
+    padding-top: 10em;
+    padding-bottom: 10em;
+}
+
+.container-margin {
+    padding-left: 5%;
+    padding-right: 5%;
+    padding-top: 3%;
+    width: 100% !important;
+}
+
+.navbar-nav .dropdown-menu {
+    border: none;
+}
+
+.nav-link {
+    position: relative;
+    margin-right: 20px;
+    margin-left: 20px;
+    text-transform: uppercase;
+    color: #353535;
+}
+
+.nav-link:hover {
+    color: darkred !important;
+}
+
+.dropdown-item:hover {
+    color: darkred !important;
+}
+
+
+.bi-cart2::before {
+    content: "\f243";
+    font-size: 1.2rem;
+    padding-bottom: 3px;
+
+}
+
+.bi-exclamation-circle::before {
+    font-size: 2rem;
+    padding-bottom: 3px;
+    color: darkred;
+}
+
+.search-form {
+    height: 40px;
+    /* width: 80%; */
+    width: 180px !important;
+    border-radius: 60px;
+    outline: none;
+    border: 2px solid darkred;
+    margin-right: -35px;
+    padding-right: 20% !important;
+    color: #555555;
+}
+
+.search-btn {
+    height: 40px;
+    width: auto;
+    outline: none;
+    border: none;
+    background: darkred;
+    color: white;
+    border-radius: 60px;
+    font-weight: 700;
+}
+
+.bi-search::before {
+    content: "\f502";
+    margin-bottom: 2px;
+}
+
+.main {
+    background-size: cover;
+    height: 100vh;
+    background-position: 50% 50%;
+    width: 100%;
+}
+
+.c-item {
+    height: 700px;
+}
+
+.c-img {
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+}
+
+.carousel-caption {
+    top: 35%;
+    bottom: auto;
+}
+
+.carousel-item h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+}
+
+.carouesl-height {
+    .widget-carousel-item img {
+        height: 200px;
+    }
+}
+
+.home-description {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    font-size: 1.30em;
+}
+
+
+:root {
+    --bs-body-font-family: 'Noto Sans KR', sans-serif;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif !important;
+}
+
+.logo {
+    height: 30px;
+}
+
+.card {
+    border: none;
+    height: 510px !important;
+    margin: 0 auto;
+    max-width: 285px !important;
+    text-align: center;
+    margin-bottom: 10%;
+}
+
+.card-title {
+    font-weight: 500;
+    font-size: 15.5PX;
+    margin-bottom: 0.60rem;
+    color: #555555;
+}
+
+.tattooist {
+    font-family: 'Noto Sans KR', sans-serif;
+    font: weight 500px;
+    font-size: 12.5PX;
+    margin-bottom: 0.75rem;
+    color: grey;
+}
+
+.price {
+    font: weight 500px;
+    font-size: 14PX;
+    font-family: 'Open Sans', sans-serif;
+    margin-bottom: 0.9rem;
+}
+
+.card-img-top {
+    height: 356px !important;
+    max-width: 285px !important;
+}
+
+.card-img {
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-img:hover {
+    opacity: 0.83;
+    box-shadow: -2px -1px 25px -4px black;
+    -webkit-box-shadow: -2px -1px 25px -4px black;
+    -moz-box-shadow: -2px - 1px 25px -4px black;
+    transition: 0.5s;
+}
+
+
+.card-body {
+    align-content: center;
+}
+
+.card-footer {
+    background-color: transparent;
+    border-top: none;
+    cursor: pointer;
+}
+
+.no-border {
+    border: 0 !important;
+    outline: none;
+    box-shadow: none !important;
+    /* You may want to include this as bootstrap applies these styles too */
+}
+
+*:focus {
+    box-shadow: none !important;
+}
+
+
+.cart-btn:hover {
+    color: white !important;
+    background-color: darkred;
+    transition: 0.5s;
+}
+
+.cart-btn {
+    padding-top: 0;
+    padding-bottom: 4px;
+    padding-left: 5px;
+    padding-right: 5px;
+    /* border-radius: 0; */
+}
+
+.add-cart-i {
+    color: darkred;
+}
+
+/* 
+.detail {
+    padding-left: 3%;
+} */
+
+.detail-img {
+    /* max-width: 600px; */
+    /* max-height: 750px; */
+    width: 100%;
+    height: 100%;
+    /* padding-left: 4%; */
+}
+
+.detail-box {
+    text-align: left;
+}
+
+.img-fluid {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.title {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 600;
+    color: #555555;
+    font-size: 2.35em;
+    text-align: center;
+    margin-top: 6%;
+    margin-bottom: 8%;
+}
+
+.productName {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    color: #353535;
+    font-size: 2.0em;
+    text-align: left;
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+.table td,
+.table th {
+    border-top: none;
+    padding: 0.8%;
+    font-size: 86%;
+}
+
+.table-margin {
+    padding: 8px;
+    margin-top: 3.5%;
+}
+
+.detail-description {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    color: #353535;
+    font-size: 0.95em;
+    text-align: left;
+}
+
+/* .btn
+ {
+    border: none;
+    background-color:darkred;
+    color: white;
+ } */
+
+/* .btn:hover {
+    color: white !important;
+    background-color: darkred;
+    transition: 0.5s;
+} */
+
+.btn-color {
+    background-color: whitesmoke;
+    color: darkred;
+}
+
+.btn-color:hover {
+    color: white !important;
+    background-color: darkred;
+}
+
+.btn-modal {
+    color: white !important;
+    background-color: darkred;
+    /* border-radius: 0; */
+    vertical-align: middle !important;
+}
+
+.btn-modal:hover {
+    color: white !important;
+    background-color: darkred;
+    filter: brightness(0.95);
+    transition: 0.5s;
+    /* opacity: 0.83; */
+    box-shadow: -2px -1px 25px -4px black;
+    -webkit-box-shadow: -2px -1px 25px -4px black;
+    -moz-box-shadow: -2px - 1px 25px -4px black;
+    transition: 0.5s;
+}
+
+.btn-primary {
+    color: white !important;
+    background-color: darkred;
+    border: none;
+    /* border-radius: 0; */
+    vertical-align: middle !important;
+}
+
+.btn-primary:hover {
+    color: white !important;
+    background-color: darkred;
+    filter: brightness(0.95);
+    transition: 0.5s;
+    /* opacity: 0.83; */
+    box-shadow: -2px -1px 25px -4px black;
+    -webkit-box-shadow: -2px -1px 25px -4px black;
+    -moz-box-shadow: -2px - 1px 25px -4px black;
+    transition: 0.5s;
+
+}
+
+.icon-font {
+    font-size: medium;
+    font-size: 0.95rem;
+}
+
+.about h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 2.9rem;
+    font-weight: 400;
+}
+
+.about p {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+.more-info {
+    background: url('../img/more.jpg')no-repeat;
+    background-size: cover;
+    /* filter: brightness(0.90); */
+    height: 80vh;
+    width: 100%;
+    opacity: 0.90;
+    color: black;
+}
+
+.more-info h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+}
+
+.more-info p {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    /* padding-top: 3%; */
+    padding-bottom: 2%;
+}
+
+.consultation {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../img/consultation.jpeg');
+    background-size: cover;
+    /* filter: brightness(50%); */
+    height: 80vh;
+    width: 100%;
+}
+
+.consultation h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 5.9rem;
+    font-weight: 600;
+    color: white;
+}
+
+.consultation h3 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: white;
+}
+
+.consultation p {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.0rem;
+    font-weight: 400;
+    color: white;
+}
+
+.news {
+    background-color: black;
+    color: white;
+}
+
+.submit-btn {
+    height: 45px;
+    width: 100px;
+    background: white;
+    margin-left: -10px;
+    border: 2px solid white;
+    font-weight: 600;
+}
+
+.news input {
+    height: 45px;
+    width: 55%;
+    border: 2px solid white;
+    outline: none;
+    background: black;
+    color: white;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.news::placeholder {
+    color: white;
+}
+
+.news p {
+    margin: 0;
+}
+
+.social i {
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding-right: 5px;
+}
+
+.footer {
+    background-color: black;
+    color: whitesmoke;
+}
+
+.detail-info {
+    background-color: black;
+    color: white;
+    padding-top: 7%;
+    padding-bottom: 7%;
+    padding-left: 10%;
+    padding-right: 10%;
+    margin-bottom: 100px;
+    /* height: 600px; */
+}
+
+.detail-info p {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: white;
+}
+
+.detail-info h1 {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 4.2rem;
+    font-weight: 300;
+    color: white;
+    margin-bottom: 7%;
+}
+
+.notice p {
+    margin-top: 40px;
+    background-color: whitesmoke;
+    border-color: #555555;
+    padding: 7%;
+    font-weight: 300;
+    /* text-align: center; */
+}
+
+.desc-wrap {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* max-width: 400px; */
+    max-width: 85%;
+}
+
+.img-thumbnail {
+    max-height: 90px;
+    border: none;
+    box-shadow: -2px -1px 25px -4px black;
+    -webkit-box-shadow: -2px -1px 25px -4px black;
+    -moz-box-shadow: -2px - 1px 25px -4px black;
+    transition: 0.5s;
+}

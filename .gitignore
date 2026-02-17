@@ -1,0 +1,14 @@
+# 가상환경 (용량이 크고 환경마다 다르므로 제외)
+venv/
+
+# 파이썬 실행 시 자동 생성되는 캐시
+__pycache__/
+alltatt/__pycache__/
+*.pyc
+
+# 로컬 데이터베이스 (개인 데이터 포함 및 보안 목적)
+instance/
+*.sqlite
+
+# macOS 시스템 파일
+.DS_Store

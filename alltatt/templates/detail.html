@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+{% endblock %} <!-- head block end -->
+
+{% block main %}
+
+<!-- Contains the main content of the website, divided into sections -->
+<!-- Design details, photos, price, information -->
+<section>
+    <div class="container-fluid container-margin">
+        <div class="row">
+            <div class="col-12 col-md-6 pr-4">
+                <img class="img-fluid detail-img" src="{{url_for('static', filename='img/'+ design.image)}}"
+                    alt="tattoo detail img">
+            </div>
+            <div class="col-12 col-md-6 pl-4">
+                <div class="productName">{{design.name}}</div>
+                <hr>
+                <div class="detail-box">
+                    <div class="detail-description border-bottom">
+                        {{design.description}}
+                        <br>
+                        <br>
+                    </div>
+                    <table class="table table-margin">
+                        <tbody>
+                            <tr>
+                                <th scope="row">Tatooist</th>
+                                <td class="col-9">{{tattooist.name}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Price</th>
+                                <td class="col-9">$ {{design.price}} &nbsp;AUD</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Size</th>
+                                <td class="col-9">{{design.size}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Availability</th>
+                                {% if design.availability %}
+                                <td class="col-9"><i class="bi bi-check-circle" style="color: green;">
+                                    </i>Available</td>
+                                {% else %}
+                                <td class="col-9" style="color: red;">Not Available</td>
+                                {% endif %}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col p-0">
+                    <!-- Add to Cart Button -->
+                    <form action="{{ url_for('main.order') }}">
+                        <input type="hidden" id="design_id" name="design_id" value="{{ design.id }}">
+                        <button class="btn btn-modal col text-center border-0 mt-3"
+                            style="height: 55px; font-size: medium; font-weight: 500;" type="submit">
+                            ADD TO CART
+                        </button>
+                    </form>
+                </div>
+                <div class="notice text-center">
+                    <br>
+                    <hr>
+                    <p>
+                        <i class="bi bi-exclamation-circle"></i><br>
+                        We just need a small <strong>deposit</strong><br>to hold this design and your spot with
+                        the Artist. <br><br>
+                        You will be required to pay the remainder at the end of your appointment.
+                        <br> The shop manager will contact you shortly <br>
+                        to make a reservation for your tattoo.
+                        <br><br>
+                        - Att_tatt & the tattooist All Rights Reserved -
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Icons -->
+<section class="new">
+    <div class="container py-5">
+        <div class="row pt-5">
+            <div class="col-lg-10 m-auto">
+                <!-- <div class="col-lg-10 m-auto"> -->
+                <div class="row text-center icon-font">
+                    <div class="col-md-3 col-sm-6 px-3 py-3">
+                        <img src="{{url_for('static', filename='img/icon1.jpg')}}" alt=""
+                            style="width:100px;height:100px;">
+                        <div>
+                            <strong>100% Organic</strong><br>
+                            Vegan<br>
+                            Soy-Based Ink
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 px-3 py-3">
+                        <img src="{{url_for('static', filename='img/icon2.jpg')}}" alt=""
+                            style="width:100px;height:100px;">
+                        <div class="pt-2">
+                            Ultra-Dark Pigment<br>
+                            <strong>Deep & Rich</strong>
+                            Colour
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 px-3 py-3">
+                        <img src="{{url_for('static', filename='img/icon3.jpg')}}" alt=""
+                            style="width:100px;height:100px;">
+                        <div>
+                            <strong>Over 500k</strong><br>
+                            Happy Customers<br>
+                            Real Reviews
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 px-3 py-3">
+                        <img src="{{url_for('static', filename='img/icon4.jpg')}}" alt=""
+                            style="width:100px; padding: 18px 14px 12px 14px;">
+                        <div class="pt-2">
+                            Support<strong> tattooists</strong><br>
+                            Worldwide<br>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 상세 페이지 영역-->
+<section>
+    <div class="container-fluid detail-info">
+        <div class="row py-5 px-5 m-auto align-self-center">
+            <div class="col-lg-6 col-md-12 pl-4">
+                <img src="{{url_for('static', filename='img/detail-img2.jpeg')}}" alt=""
+                    style="height: auto; width: 300px; border-radius: 10px;">
+            </div>
+            <div class="col-lg-6 col-md-12 align-self-center">
+                <h1>
+                    ALL_TATT EXPERIENCE
+                </h1>
+                <p>
+                    Top tattoo artists. Award winning designs.
+                    <br>
+                    We welcome every customer with respect and patience.
+                    <br>With skilled artists specializing in a
+                    variety of traditional and modern styles,
+                    <br>we can help bring your vision to life.
+                    <br>
+                    You can also visit our tattoo shop in Brishbane and see our artists in action.
+                </p>
+            </div>
+        </div>
+        <div class="row py-5 px-5 m-auto">
+            <div class="col-lg-8 align-self-center">
+                <h1>
+                    Make it stand out.<br>
+                </h1>
+                <p>
+                    All_Tatt provides a clean, modern and friendly environment <br>
+                    with top tattoo artists that have experience <br>
+                    but also a unique style. <br><br>
+                    Our shop welcomes every customer with respect and patience.
+                    <br>
+                    It is our goal to recreate your tattoo design and improve your tattoo experience.
+                    <br> If you need an inspiration for your next tattoo, <br>our Instagram is a great reference for
+                    your next idea.
+                </p>
+            </div>
+            <div class="col-lg-4 align-self-center">
+                <img src="{{url_for('static', filename='img/detail-img.jpeg')}}" alt=""
+                    style="height: auto; width: 300px; border-radius: 10px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- suggest other designs -->
+<section class="product">
+    <!-- Card-->
+    <div class="container-fluid container-margin">
+        <div class="row py-5 ">
+            <div class="col-lg-5 m-auto text-center">
+                <h1> YOU MAY ALSO LIKE</h1>
+                <h6 style="color:darkred; font: 1.3em sans-serif;">What you're looking for?</h6>
+            </div>
+        </div>
+        <div class="row">
+            {% for design in designs[:4] %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card">
+                    <a href="{{ url_for('main.detail', designid = design.id) }}" id="design_id" value="{{ design.id }}">
+                        <!-- put detail page url -->
+                        <div class="card-img-top">
+                            <img class="card-img" src="{{url_for('static', filename='img/'+ design.image)}}"
+                                alt="tattoo design">
+                        </div>
+                    </a>
+                    <div class="card-body">
+                        <P class="card-title">{{design.name}}</P>
+                        <p class="card-text price">{{ "$%.2f"|format(design.price) }} AUD</p>
+                        <form action="{{ url_for('main.order') }}">
+                            <input type="hidden" id="design_id" name="design_id" value="{{ design.id }}">
+                            <button class="btn btn-light cart-btn border-0" style="height: 30px;" type="submit">
+                                <i class="bi bi-cart-plus cart-bold">
+                                </i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+    <!-- End card deck -->
+</section>
+
+<section class="consultation">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 py-3">
+                <h1 class="pt-5 py-4">SHARE<br> YOUR IDEA
+                </h1>
+            </div>
+        </div>
+        <h3 class="pt-2 pb-3"> Get in touch or book a free tattoo consultation.
+        </h3>
+        <p>
+            We will give you an estimate of the cost and how much time you'll need for your custom tattoo.
+        </p>
+        <button class="btn btn-modal col-4 text-center border-0"
+            style="height: 55px; font-size: medium; font-weight: 500;">SHARE YOUR IDEA
+        </button>
+</section>
+
+{% endblock %} <!-- main block end -->

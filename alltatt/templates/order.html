@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<!-- display contents of user basket -->
+<section>
+    <div class="container mt-5 mb-5">
+        <div class="row co-12 d-flex mb-4 ml-1">
+            <h3>Shopping Cart</h3>
+        </div>
+        <!-- each tour on seperate row -->
+        {% for design in order.designs %}
+        <div class="row shadow-md mb-3">
+            <div class="col-sm-10">
+                <h5 class="card-header">{{ design.name }}</h5>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-2">
+                            <img class="img-thumbnail card-img"
+                                src="{{ url_for('static', filename=('img/' + design.image)) }}">
+                        </div>
+                        <div class="col-10">
+                            <!-- Item Description -->
+                            <p class="card-text desc-wrap">{{ design.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br><br>
+            <!-- right column has price and delete button -->
+
+            <div class="col-sm-2" style="align-self: center;text-align: center;">
+                <!-- delete item button -->
+                <h5>{{ "$%.2f"|format(design.price) }}</h5>
+                <form method="POST" action="{{ url_for('main.deleteorderitem') }}">
+                    <input type="hidden" id="id" name="id" value="{{ design.id }}">
+                    <button type="submit" class="btn btn-light cart-btn border-0" style="height: 30px;">
+                        <h5>
+                            <i class="bi bi-cart-x"></i>
+                        </h5>
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- total price and page controls -->
+        <section>
+            <div class="row co-12 d-flex mb-4">
+                <h5 class="mt-4 ml-auto" style="margin-right: 3%;">Total = {{ "$%.2f"|format(total_price) }}</h5>
+            </div>
+            <div class="row co-12 d-flex mt-2 mb-4 ml-2">
+                <a href="{{ url_for('main.deleteorder') }}" class="btn btn-modal col-2 text-center border-0 mr-auto"
+                    style="height: 25%; align-items : center;font-size: large; font-weight: 500; color: white; text-decoration: none;">
+                    Empty Cart
+                </a>
+                <a href="{{ url_for('main.checkout') }}" class="btn btn-modal col-2 text-center border-0 ml-auto"
+                    style="height: 25%; align-items : center; font-size: large; font-weight: 500; color: white; text-decoration: none; background-color: darkolivegreen;">
+                    Checkout
+                </a>
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}

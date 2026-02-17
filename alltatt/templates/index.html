@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+<!-- Carousel-->
+<section>
+  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+      <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+      <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner">
+      <div class="carousel-item active c-item">
+        <img src="{{url_for('static', filename='img/slide1.jpg')}}" class="d-block w-100 c-img" alt="Slide1">
+        <div class="carousel-caption d-md-block">
+          <h1>Start Your Tattoo Adventure</h1>
+          <br><br>
+          <div class="home-description">
+            Every tattoo tells a personal story
+            <br>
+            Our tattooists are storytellers, and you're the protagonist
+            <br>
+            Let's us ink your story
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item c-item">
+        <img src="{{url_for('static', filename='img/slide2.jpg')}}" class="d-block w-100 c-img" alt="Slide2">
+        <div class="carousel-caption d-md-block">
+          <h1>Start Your Tattoo Adventure</h1>
+          <br><br>
+          <div class="home-description">
+            Every tattoo tells a personal story
+            <br>
+            Our tattooists are storytellers, and you're the protagonist
+            <br>
+            Let's us ink your story
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item c-item">
+        <img src="{{url_for('static', filename='img/slide3.jpg')}}" class="d-block w-100 c-img" alt="Slide3">
+        <div class="carousel-caption d-md-block">
+          <h1>Start Your Tattoo Adventure</h1>
+          <br><br>
+          <div class="home-description">
+            Every tattoo tells a personal story
+            <br>
+            Our tattooists are storytellers, and you're the protagonist
+            <br>
+            Let's us ink your story
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-target="#carouselExampleIndicators" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </button>
+  </div>
+</section>
+
+<!-- Icons -->
+<section class="new">
+  <div class="container py-5">
+    <div class="row pt-5">
+      <div class="col-lg-10 m-auto">
+        <div class="row text-center icon-font">
+          <div class="col-md-3 col-sm-6 px-3 py-3">
+            <img src="{{url_for('static', filename='img/icon1.jpg')}}" alt="" style="width:100px;height:100px;">
+            <div>
+              <strong>100% Organic</strong><br>
+              Vegan<br>
+              Soy-Based Ink
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 px-3 py-3">
+            <img src="{{url_for('static', filename='img/icon2.jpg')}}" alt="" style="width:100px;height:100px;">
+            <div class="pt-2">
+              Ultra-Dark Pigment<br>
+              <strong>Deep & Rich</strong>
+              Colour
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 px-3 py-3">
+            <img src="{{url_for('static', filename='img/icon3.jpg')}}" alt="" style="width:100px;height:100px;">
+            <div>
+              <strong>Over 500k</strong><br>
+              Happy Customers<br>
+              Real Reviews
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6 px-3 py-3">
+            <img src="{{url_for('static', filename='img/icon4.jpg')}}" alt=""
+              style="width:100px; padding: 18px 14px 12px 14px;">
+            <div class="pt-2">
+              Support<strong> tattooists</strong><br>
+              Worldwide<br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %} <!-- head block end -->
+
+{% block main %}
+<!-- marketing information -->
+
+<!-- display the designs to the user -->
+<section class="product">
+  <!-- Card-->
+  <div class="container-fluid container-margin">
+    <div class="row py-5 ">
+      <div class="col-lg-5 m-auto text-center">
+        <h1> Best Seller</h1>
+        <h6 style="color:darkred; font: 1.3em sans-serif;">What you're looking for?</h6>
+      </div>
+    </div>
+    <div class="row">
+      {% for design in designs[:12] %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card">
+          <a href="{{ url_for('main.detail', designid = design.id) }}">
+            <div class="card-img-top">
+              <img class="card-img" src="{{url_for('static', filename='img/'+ design.image)}}" alt="tattoo design">
+            </div>
+          </a>
+          <div class="card-body">
+            <P class="card-title">{{design.name}}</P>
+            <p class="card-text price">$ {{design.price}} AUD</p>
+            <form action="{{ url_for('main.order') }}">
+              <input type="hidden" id="design_id" name="design_id" value="{{ design.id }}">
+              <button class="btn btn-light cart-btn border-0" style="height: 30px;" type="submit">
+                <i class="bi bi-cart-plus cart-bold">
+                </i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <!-- End card deck -->
+</section>
+
+<!-- getting tattoo banner -->
+<section class="about border-top">
+  <div class="container-fluid py-5">
+    <div class="row py-5">
+      <div class="col-lg-6 col-md-12" style="padding-left: 100px;">
+        <h1>ARE YOU THINKING OF <br>
+          GETTING A <strong style="color: darkred;">TATTOO?</strong> </h1>
+        <br>
+        <p>
+          Well, you've come to the right place. <strong> All_Tatt </strong> offers the best body art service, a
+          modern and transgressive style, and the necessary quality for the most demanding customers.
+          <br><br>
+          We can help you design the idea you have in your mind and bring it to your skin, "If you can think it, we
+          can ink it." If you still need to decide what to get tattooed, you can browse our gallery for ideas and
+          inspiration. At <strong>&nbsp;All_Tatt</strong>, we have tatooists specialized in Asian, neo traditional,
+          realism, blackwork and many other styles.
+        </p>
+        <br>
+        <button class="btn btn-modal col-5 text-center border-0" style="height: 15%; align-items : center; z-index: 1;">
+          <a href="#joinus" style="font-size: large; font-weight: 500; color: white; text-decoration: none;">LET'S GET
+            STARTED!</a>
+        </button>
+        <div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 p-0">
+        <img class="img-fluid detail-img" src="{{url_for('static', filename='img/home-tattoo.png')}}" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- banner -->
+<section class="about border-top more-info">
+  <div class="container-fluid py-5">
+    <div class="row py-5">
+      <div class="col-lg-6 col-md-12" style="padding-left: 100px;">
+        <h1>Let's work together </h1>
+        <br>
+        <p>
+          We'll connect you with the best tatooist for your idea <br>
+          so that you can get the exact design what you want.
+        </p>
+        <br>
+        <button class="btn btn-modal col-5 text-center border-0" style="height: 25%; align-items : center;">
+          <a href="#joinus" style="font-size: large; font-weight: 500; color: white; text-decoration: none;">More From Us</a>
+        </button>
+        <div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-12 p-0">
+      </div>
+    </div>
+</section>
+
+{% endblock %} <!-- main block end -->

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+{% endblock %} <!-- head block end -->
+
+{% block main %}
+
+<section class="product">
+  <!-- Card-->
+  <div class="container-fluid container-margin">
+    <div class="row py-5 ">
+      <div class="col-lg-5 m-auto text-center">
+        {% if tattooist %}
+        <h1> Best Tattooist</h1>
+        <h6 style="color:darkred; font: 1.3em sans-serif;">Tattooist : {{tattooist.name}}</h6>
+        {% else %}
+        <h1> All Tattoo Designs</h1>
+        <h6 style="color:darkred; font: 1.3em sans-serif;">What you're looking for?</h6>
+        {% endif %}
+      </div>
+    </div>
+    <div class="row">
+      {% for design in designs %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="card">
+          <a href="{{ url_for('main.detail', designid = design.id) }}" id="design_id" value="{{ design.id }}">
+            <div class="card-img-top">
+              <img class="card-img" src="{{url_for('static', filename='img/'+ design.image)}}" alt="tattoo design">
+            </div>
+          </a>
+          <div class="card-body">
+            <P class="card-title">{{design.name}}</P>
+            <p class="card-text price">{{ "$%.2f"|format(design.price) }} AUD</p>
+            <form action="{{ url_for('main.order') }}">
+              <input type="hidden" id="design_id" name="design_id" value="{{ design.id }}">
+              <button class="btn btn-light cart-btn border-0" style="height: 30px;" type="submit">
+                <i class="bi bi-cart-plus cart-bold">
+                </i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <!-- End card deck -->
+</section>
+
+{% endblock %} <!-- main block end -->

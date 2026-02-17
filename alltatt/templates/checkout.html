@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% from 'bootstrap4/form.html' import render_form %}
+
+{% block main %}
+<section>
+    <div class="container mb-4">
+        <div class="row py-5">
+            <div class="col-12">
+                <h1>Checkout</h1>
+                <p>
+                    Thank you for your interest. Please provide your details so that one of our awesome tour agents can
+                    contact you to finalise details and take payment. Thank you!
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                {{render_form(form)}}
+            </div>
+            <div class="col-6">
+                <img class="img-fluid" src="{{url_for('static', filename='img/checkout.jpg')}}" style="height: 400px; border-radius: 12px;" alt="">
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

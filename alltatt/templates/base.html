@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100;300;400;500;600;700;800;900&family=Noto+Sans:wght@100;200;300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&family=Raleway:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <!-- Bootstrap icon CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{url_for('static', filename='css/custom.css')}}">
+
+  <title>All_tatt</title>
+
+</head>
+
+<body>
+  <!-- Contains the heading, navigation and banner image -->
+  <header>
+    <nav class="navbar border-bottom navbar-expand-lg navbar-light bg-white">
+      <a class="navbar-brand" href="{{url_for('main.index')}}">
+        <img class="logo" src="{{url_for('static', filename='img/logo.png')}}" style="width:100%;height:43px;"></a>
+      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-palette" style="color: black;"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="{{url_for('main.index')}}">HOME <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item active dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+              TATOOISTS
+            </a>
+            <div class="dropdown-menu">
+              {% for tattooist in tattooists %}
+              <a class="dropdown-item"
+                href="{{url_for('main.tattooistdesigns', tattooistid = tattooist.id)}}">{{tattooist.name}}</a>
+              {% endfor %}
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="{{url_for('main.alldesigns')}}">All Tatooists</a>
+            </div>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="#joinus">contact <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="{{url_for('main.order')}}">&nbsp;<i class="bi bi-cart2"
+                style="padding-bottom: 10px;"></i>
+            </a>
+          </li>
+        </ul>
+        <!-- search box -->
+        <form class="form-inline my-2 my-lg-0 ml-auto" action="{{url_for('main.search')}}">
+          <input class="px-4 search-form" type="search" placeholder="Search" aria-label="Search" name="search">
+          <button class="btn search-btn" type="submit"><i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="alert alert-primary" role="alert">
+      {% for message in messages %}
+      {{ message }}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block head %}
+    {% endblock %}
+
+  </header>
+
+  <!-- Contains the main content of the website, divided into sections -->
+  <main>
+    {% block main %}{% endblock %}
+
+    <!-- Join our society-->
+    <section class="news py-5" id="joinus">
+      <div class="container py-5">
+        <div class="row">
+          <div class="col-lg-9 m-auto text-center">
+            <h1>Join Our Secret Society</h1>
+            <input type="text" class="px-3" placeholder="Enter Your Email">
+            <button class="submit-btn">Submit</button>
+          </div>
+        </div>
+        <div class="row pt-5">
+          <div class="col-lg-11 m-auto">
+            <div class="row">
+              <div class="col-lg-3 py-3">
+                <h5 class="pb-3">CUSTOMER CARE</h5>
+                <p>Regular</p>
+                <p>On Time</p>
+                <p>Always Care</p>
+              </div>
+              <div class="col-lg-3 py-3">
+                <h5 class="pb-3">FAQ'S</h5>
+                <p>No E-Charges</p>
+                <p>Shopping</p>
+                <p>Contact us</p>
+              </div>
+              <div class="col-lg-3 py-3">
+                <h5 class="pb-3">OUT TATTOOISTS</h5>
+                <p>About</p>
+                <p>New Tattoists</p>
+                <p>New Designs</p>
+              </div>
+              <div class="col-lg-3 py-3 social">
+                <h5 class="pb-3">SOCIAL MEDIA</h5>
+                <span><i class="bi bi-facebook"></i></span>
+                <span><i class="bi bi-instagram"></i></span>
+                <span><i class="bi bi-twitter"></i></span>
+                <span><i class="bi bi-youtube"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer of the website -->
+  <footer class="footer border-top">
+    <div class="text-center py-2">
+      <p>All_Tatt. © 2023 Copyright All rights reserved | This template is made with by Gyuri</p>
+    </div>
+  </footer>
+
+  <!-- jQuery and Bootstrap Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>
